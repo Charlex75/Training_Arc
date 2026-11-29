@@ -1,3 +1,4 @@
+
 @import "tailwindcss";
 
 /* =========================================
@@ -59,11 +60,11 @@
   --color-tinta-oscura: #e2eff0;
   --color-superficie-oscura: #1c303c;
 
-  /* Colores de secciones oscuras */
+  /* Secciones oscuras */
   --color-azul-oscuro: #254c63;
   --color-verde-oscuro: #235247;
 
-  /* Acentos claros para modo oscuro */
+  /* Acentos claros del modo oscuro */
   --color-azul-luminoso: #bfe7f6;
   --color-verde-luminoso: #b9ead6;
 
@@ -71,13 +72,13 @@
      TIPOGRAFÍAS
   ======================================= */
 
-  /* Títulos principales de la página (h1 y h2) */
+  /* Títulos principales */
   --font-titulo: "Hoshiko Satsuki", sans-serif;
 
-  /* Títulos de las etiquetas de los recuadros (h3 a h6) */
+  /* Títulos de etiquetas y recuadros */
   --font-etiqueta: "Neuropol", sans-serif;
 
-  /* Texto normal: la fuente del sistema, que se lee bien en párrafos */
+  /* Texto normal */
   --font-texto: ui-sans-serif, system-ui, sans-serif;
 
   /* =======================================
@@ -94,6 +95,49 @@
   --radius-tarjeta: 0.5rem;
   --radius-boton: 0.375rem;
   --radius-vineta: 0.25rem;
+
+  /* =======================================
+     ANIMACIONES
+  ======================================= */
+
+  /* Entrada suave de la portada */
+  --animate-entrada: entrada 0.7s ease-out both;
+
+  /* Golpe de la onomatopeya manga */
+  --animate-golpe: golpe 0.65s ease-out both;
+
+  @keyframes entrada {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes golpe {
+    0% {
+      opacity: 0;
+      transform: scale(0.5) rotate(-12deg);
+    }
+
+    65% {
+      opacity: 1;
+      transform: scale(1.15) rotate(4deg);
+    }
+
+    85% {
+      transform: scale(0.95) rotate(-3deg);
+    }
+
+    100% {
+      opacity: 1;
+      transform: scale(1) rotate(-6deg);
+    }
+  }
 }
 
 /* =========================================
@@ -117,19 +161,17 @@
 }
 
 /* =========================================
-   ACTIVACIÓN MANUAL DEL MODO OSCURO
+   MODO OSCURO MANUAL
 ========================================= */
 
 @custom-variant dark (&:where(.dark, .dark *));
 
 /* =========================================
    ESTILOS BASE
-   Todo dentro de @layer base para que las
-   clases de Tailwind puedan sobrescribirlo
 ========================================= */
 
 @layer base {
-  /* Controles nativos (barras de scroll, inputs) en claro u oscuro */
+  /* Controles nativos */
   :root {
     color-scheme: light;
   }
@@ -138,17 +180,18 @@
     color-scheme: dark;
   }
 
+  /* Fondo, texto y fuente principal */
   body {
     @apply min-h-screen bg-papel font-texto text-tinta dark:bg-papel-oscuro dark:text-tinta-oscura;
   }
 
-  /* Títulos principales con Hoshiko Satsuki */
+  /* Títulos principales */
   h1,
   h2 {
     @apply font-titulo;
   }
 
-  /* Títulos de etiquetas y recuadros con Neuropol */
+  /* Títulos secundarios */
   h3,
   h4,
   h5,
@@ -156,9 +199,7 @@
     @apply font-etiqueta;
   }
 
-  /* Accesibilidad: foco visible solo con teclado.
-     acento-700 en claro (6.2:1) y acento-500 en oscuro (6:1):
-     el acento-500 sobre papel claro daba 2.7:1 y no llegaba al 3:1 */
+  /* Foco visible con teclado */
   :focus-visible {
     @apply outline-3 outline-offset-3 outline-acento-700 dark:outline-acento-500;
   }

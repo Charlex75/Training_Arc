@@ -1,11 +1,14 @@
 import { useEffect, useState } from "react";
+
 import { ENLACES } from "../datos/navegacion";
+import Contenedor from "./Contenedor";
 
 export default function Cabecera({ tema, alternarTema }) {
   const [menuAbierto, setMenuAbierto] = useState(false);
+
   const oscuro = tema === "oscuro";
 
-  // Cerrar el menú móvil con Escape
+  // Cerrar el menú móvil con la tecla Escape
   useEffect(() => {
     if (!menuAbierto) return;
 
@@ -22,10 +25,11 @@ export default function Cabecera({ tema, alternarTema }) {
     };
   }, [menuAbierto]);
 
-  const cerrarMenu = () => setMenuAbierto(false);
+  const cerrarMenu = () => {
+    setMenuAbierto(false);
+  };
 
   return (
-    // Cabecera sticky con fondo y borde en ambos temas
     <header
       className="
         sticky top-0 z-50
@@ -35,20 +39,23 @@ export default function Cabecera({ tema, alternarTema }) {
         dark:bg-superficie-oscura
       "
     >
-      {/* Contenedor principal */}
-      <div
+      {/* Fila principal de la cabecera */}
+      <Contenedor
         className="
-          mx-auto max-w-6xl px-margen
-          flex min-h-20 items-center justify-between
+          flex min-h-20
+          items-center justify-between
           gap-4
         "
       >
-        {/* Logotipo */}
+        {/* Logo */}
         <a
           href="#inicio"
           className="
-            shrink-0 font-titulo
-            text-xl text-acento-700
+            min-w-0
+            font-titulo
+            text-lg leading-tight
+            text-acento-700
+            transition-colors
             hover:text-azul-700
             dark:text-verde-luminoso
             dark:hover:text-azul-luminoso
@@ -59,24 +66,37 @@ export default function Cabecera({ tema, alternarTema }) {
         </a>
 
         {/* Elementos de la derecha */}
-        <div className="flex items-center gap-3">
+        <div
+          className="
+            flex shrink-0 items-center gap-2
+            lg:gap-3
+          "
+        >
           {/* Navegación de escritorio */}
           <nav
             aria-label="Principal"
             className="hidden md:block"
           >
-            <ul className="flex items-center gap-5">
+            <ul
+              className="
+                flex items-center
+                gap-3 lg:gap-5
+              "
+            >
               {ENLACES.map((enlace) => (
                 <li key={enlace.href}>
                   <a
                     href={enlace.href}
                     className="
-                      inline-flex min-h-11 items-center
-                      text-sm text-tinta
+                      inline-flex min-h-11
+                      items-center
+                      text-xs
+                      text-tinta
                       transition-colors
                       hover:text-acento-700
                       dark:text-tinta-oscura
                       dark:hover:text-verde-luminoso
+                      lg:text-sm
                     "
                   >
                     {enlace.texto}
@@ -86,7 +106,7 @@ export default function Cabecera({ tema, alternarTema }) {
             </ul>
           </nav>
 
-          {/* Botón de tema */}
+          {/* Botón del tema */}
           <button
             type="button"
             onClick={alternarTema}
@@ -100,7 +120,8 @@ export default function Cabecera({ tema, alternarTema }) {
               items-center justify-center
               rounded-boton
               border border-azul-300
-              bg-azul-100 text-azul-700
+              bg-azul-100
+              text-azul-700
               transition-colors
               hover:bg-azul-200
               dark:border-azul-oscuro
@@ -112,12 +133,12 @@ export default function Cabecera({ tema, alternarTema }) {
             {oscuro ? <IconoSol /> : <IconoLuna />}
           </button>
 
-          {/* Botón de menú móvil */}
+          {/* Botón hamburguesa */}
           <button
             type="button"
-            onClick={() =>
-              setMenuAbierto((abierto) => !abierto)
-            }
+            onClick={() => {
+              setMenuAbierto((abierto) => !abierto);
+            }}
             aria-expanded={menuAbierto}
             aria-controls="menu-movil"
             className="
@@ -125,7 +146,8 @@ export default function Cabecera({ tema, alternarTema }) {
               items-center justify-center
               rounded-boton
               border border-verde-300
-              bg-verde-100 text-verde-700
+              bg-verde-100
+              text-verde-700
               transition-colors
               hover:bg-verde-200
               dark:border-verde-oscuro
@@ -146,9 +168,9 @@ export default function Cabecera({ tema, alternarTema }) {
               : <IconoMenu />}
           </button>
         </div>
-      </div>
+      </Contenedor>
 
-      {/* Menú desplegable para móvil */}
+      {/* Menú desplegable en móvil */}
       {menuAbierto && (
         <nav
           id="menu-movil"
@@ -161,39 +183,46 @@ export default function Cabecera({ tema, alternarTema }) {
             md:hidden
           "
         >
-          <ul
-            className="
-              mx-auto max-w-6xl px-margen py-3
-              flex flex-col gap-1
-            "
-          >
-            {ENLACES.map((enlace) => (
-              <li key={enlace.href}>
-                <a
-                  href={enlace.href}
-                  onClick={cerrarMenu}
-                  className="
-                    flex min-h-11 items-center
-                    rounded-boton px-4
-                    text-tinta
-                    transition-colors
-                    hover:bg-verde-200
-                    dark:text-tinta-oscura
-                    dark:hover:bg-verde-oscuro
-                  "
-                >
-                  {enlace.texto}
-                </a>
-              </li>
-            ))}
-          </ul>
+          <Contenedor>
+            <ul
+              className="
+                flex flex-col gap-1
+                py-3
+              "
+            >
+              {ENLACES.map((enlace) => (
+                <li key={enlace.href}>
+                  <a
+                    href={enlace.href}
+                    onClick={cerrarMenu}
+                    className="
+                      flex min-h-11
+                      items-center
+                      rounded-boton
+                      px-4
+                      text-tinta
+                      transition-colors
+                      hover:bg-verde-200
+                      dark:text-tinta-oscura
+                      dark:hover:bg-verde-oscuro
+                    "
+                  >
+                    {enlace.texto}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </Contenedor>
         </nav>
       )}
     </header>
   );
 }
 
-// Iconos SVG
+// ==========================================
+// ICONOS SVG
+// ==========================================
+
 function IconoSol() {
   return (
     <svg

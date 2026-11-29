@@ -1,5 +1,5 @@
-// ESQUELETO SIN ESTILOS: estructura y textos de la portada. Las clases las pones tú.
-// Los textos son provisionales: cámbialos si se te ocurre algo mejor.
+
+import Contenedor from "./Contenedor";
 
 const DATOS = [
   { cifra: "+8", texto: "entrenamientos imposibles" },
@@ -9,51 +9,214 @@ const DATOS = [
 
 export default function Portada() {
   return (
-    // ESTILO: separación vertical con py-seccion. El id lo usa el logo de la cabecera.
-    <section id="inicio" aria-labelledby="titulo-portada">
-      {/* ESTILO: contenedor con ancho máximo y px-margen.
-          Rejilla: una columna en móvil y dos desde md (texto | imagen) */}
-      <div>
-        {/* Columna de texto. ESTILO: aquí va bien tu animación de entrada (bonus) */}
-        <div>
-          {/* Antetítulo pequeño. ESTILO: letra pequeña, mayúsculas, color de acento */}
-          <p>Temporada 1 · Episodio 1</p>
-
-          {/* ESTILO: el título más grande de la página; crece con md: y lg: */}
-          <h1 id="titulo-portada">Tu arco de entrenamiento empieza hoy</h1>
-
-          <p>
-            Entrenamientos que no deberían funcionar, pero funcionan. Porque esto es anime y aquí la
-            física es opcional.
+    <section
+      id="inicio"
+      aria-labelledby="titulo-portada"
+      className="
+        scroll-mt-20
+        bg-azul-100
+        py-seccion
+        dark:bg-papel-oscuro
+      "
+    >
+      <Contenedor
+        className="
+          grid items-center gap-12
+          md:grid-cols-2
+          lg:gap-16
+        "
+      >
+        {/* Columna de texto */}
+        <div className="motion-safe:animate-entrada">
+          {/* Antetítulo */}
+          <p
+            className="
+              mb-5
+              text-xs font-semibold
+              uppercase tracking-widest
+              text-acento-700
+              dark:text-verde-luminoso
+              sm:text-sm
+            "
+          >
+            Temporada 1 · Episodio 1
           </p>
 
-          {/* Llamadas a la acción. ESTILO: en fila con flex y flex-wrap para que bajen en móvil.
-              Son enlaces con aspecto de botón: mínimo 44 px de alto */}
-          <div>
-            <a href="#entrenamientos">Ver entrenamientos</a>
-            <a href="#planes">Elegir plan</a>
+          {/* Título principal */}
+          <h1
+            id="titulo-portada"
+            className="
+              max-w-2xl
+              text-4xl leading-tight
+              text-tinta
+              dark:text-tinta-oscura
+              md:text-5xl
+              lg:text-6xl
+            "
+          >
+            Tu arco de entrenamiento empieza hoy
+          </h1>
+
+          {/* Descripción */}
+          <p
+            className="
+              mt-6 max-w-prose
+              text-base leading-relaxed
+              text-tinta
+              dark:text-tinta-oscura
+              sm:text-lg
+            "
+          >
+            Entrenamientos que no deberían funcionar,
+            pero funcionan. Porque esto es anime
+            y aquí la física es opcional.
+          </p>
+
+          {/* Botones de acción */}
+          <div className="mt-8 flex flex-wrap gap-3">
+            <a
+              href="#entrenamientos"
+              className="
+                inline-flex min-h-11
+                items-center justify-center
+                rounded-boton
+                bg-acento-700
+                px-6 py-3
+                font-semibold text-white
+                transition-colors
+                hover:bg-azul-700
+                dark:bg-verde-luminoso
+                dark:text-papel-oscuro
+                dark:hover:bg-verde-300
+              "
+            >
+              Ver entrenamientos
+            </a>
+
+            <a
+              href="#planes"
+              className="
+                inline-flex min-h-11
+                items-center justify-center
+                rounded-boton
+                border-2 border-acento-700
+                px-6 py-3
+                font-semibold text-acento-700
+                transition-colors
+                hover:bg-verde-200
+                dark:border-verde-luminoso
+                dark:text-verde-luminoso
+                dark:hover:bg-verde-oscuro
+              "
+            >
+              Elegir plan
+            </a>
           </div>
 
-          {/* Cifras. ESTILO: las tres en fila (flex o grid-cols-3) */}
-          <dl>
+          {/* Cifras de la portada */}
+          <dl
+            className="
+              mt-10 grid grid-cols-3
+              gap-3 border-t-2 border-azul-300
+              pt-6
+              dark:border-azul-oscuro
+            "
+          >
             {DATOS.map((dato) => (
-              // ESTILO: dt y dd en orden inverso visual: la cifra grande encima.
-              // Pista: flex flex-col-reverse en este div
-              <div key={dato.texto}>
-                <dt>{dato.texto}</dt>
-                <dd>{dato.cifra}</dd>
+              <div
+                key={dato.texto}
+                className="flex flex-col-reverse gap-2"
+              >
+                <dt
+                  className="
+                    text-xs leading-snug
+                    text-tinta
+                    dark:text-tinta-oscura
+                    sm:text-sm
+                  "
+                >
+                  {dato.texto}
+                </dt>
+
+                <dd
+                  className="
+                    font-etiqueta
+                    text-2xl text-acento-700
+                    dark:text-verde-luminoso
+                    sm:text-3xl
+                    lg:text-4xl
+                  "
+                >
+                  {dato.cifra}
+                </dd>
               </div>
             ))}
           </dl>
         </div>
 
-        {/* Columna de la imagen. Cuando tengas una imagen generada, cambia este bloque por:
-            <img src={tuImagen} alt="Descripción de lo que se ve" />
-            ESTILO: proporción fija (aspect-*), object-cover y bordes de viñeta manga */}
-        <div aria-hidden="true">
-          <p>¡DOOON!</p>
+        {/* Viñeta manga provisional */}
+        <div
+          aria-hidden="true"
+          className="
+            relative isolate
+            aspect-square
+            overflow-hidden
+            rounded-vineta
+            border-4 border-slate-950
+            bg-verde-200
+            dark:border-azul-luminoso
+            dark:bg-verde-oscuro
+            sm:aspect-4/3
+          "
+        >
+          {/* Franjas diagonales decorativas */}
+          <div
+            className="
+              absolute inset-0
+              bg-[repeating-linear-gradient(135deg,transparent_0px,transparent_18px,rgba(15,23,42,0.08)_19px,rgba(15,23,42,0.08)_21px)]
+              dark:bg-[repeating-linear-gradient(135deg,transparent_0px,transparent_18px,rgba(255,255,255,0.06)_19px,rgba(255,255,255,0.06)_21px)]
+            "
+          />
+
+          {/* Círculo central */}
+          <div
+            className="
+              absolute left-1/2 top-1/2
+              size-[75%]
+              -translate-x-1/2 -translate-y-1/2
+              rounded-full
+              border-4 border-slate-950
+              bg-azul-200
+              dark:border-azul-luminoso
+              dark:bg-azul-oscuro
+            "
+          />
+
+          {/* Onomatopeya */}
+          <div
+            className="
+              absolute inset-0
+              flex items-center justify-center
+              p-4
+            "
+          >
+            <p
+              className="
+                motion-safe:animate-golpe
+                -rotate-6
+                font-titulo
+                text-5xl
+                text-slate-950
+                dark:text-azul-luminoso
+                sm:text-6xl
+                lg:text-7xl
+              "
+            >
+              ¡DOOON!
+            </p>
+          </div>
         </div>
-      </div>
+      </Contenedor>
     </section>
   );
 }
