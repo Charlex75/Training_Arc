@@ -177,6 +177,12 @@ export default function Ruleta() {
   );
 }
 
+// PENDIENTE (cuando la lista de entrenamientos sea definitiva y estén las fotos):
+// - Tamaños máximo y mínimo de las imágenes dentro de la tarjeta.
+// - Revisar el tamaño del texto en las tarjetas con descripciones largas.
+// - Reajustar la altura de la tarjeta, la de la escena y el --radio.
+// (Borrar este comentario al terminarlo.)
+
 // Contenido de una tarjeta
 function Tarjeta({ entrenamiento }) {
   const { nombre, descripcion, personaje, serie, tipo, dificultad, imagen } = entrenamiento;
@@ -184,8 +190,22 @@ function Tarjeta({ entrenamiento }) {
   return (
     // ESTILO: flex flex-col para colocar las partes; mt-auto en el pie para pegarlo abajo
     <>
-      {/* Imagen opcional. ESTILO: aspect-* y object-cover */}
-      {imagen && <img src={imagen.src} alt={imagen.alt} draggable="false" />}
+      {/* HUECO DE LA IMAGEN: siempre ocupa su sitio, haya foto o no, para que todas las
+          tarjetas midan lo mismo. Cuando añadas "imagen" a un entrenamiento, sale la foto;
+          mientras tanto se ve el marcador.
+          ESTILO del <figure>: proporción fija (aspect-4/3 o aspect-video), w-full, overflow-hidden
+          y borde de viñeta. ESTILO del <img>: size-full object-cover */}
+      <figure>
+        {imagen ? (
+          <img src={imagen.src} alt={imagen.alt} draggable="false" />
+        ) : (
+          // Marcador provisional. ESTILO: size-full, centrado (grid place-items-center),
+          // fondo de tu paleta y la onomatopeya grande con font-titulo
+          <div aria-hidden="true">
+            <span>¡FOTO PRONTO!</span>
+          </div>
+        )}
+      </figure>
 
       {/* Etiqueta del tipo. ESTILO: un color por tipo con data-[tipo=canon]:…,
           data-[tipo=running-gag]:… y data-[tipo=tropo]:… (¡cuidado con el contraste!) */}
