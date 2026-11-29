@@ -289,8 +289,8 @@ export default function Pie() {
           <p className="max-w-2xl leading-relaxed">
             © 2026 Arco de Entrenamiento ·
             Gimnasio ficticio, proyecto académico.
-            Los personajes y las series pertenecen
-            a sus autores.
+            Los personajes, series y videojuegos
+            pertenecen a sus autores.
           </p>
 
           <a

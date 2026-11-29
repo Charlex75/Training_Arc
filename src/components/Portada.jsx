@@ -1,8 +1,9 @@
-
 import Contenedor from "./Contenedor";
+import { ENTRENAMIENTOS } from "../datos/entrenamientos";
 
+// La primera cifra sale de la lista: si añades o quitas entrenamientos, se actualiza sola
 const DATOS = [
-  { cifra: "+8", texto: "entrenamientos imposibles" },
+  { cifra: String(ENTRENAMIENTOS.length), texto: "entrenamientos imposibles" },
   { cifra: "0", texto: "pruebas científicas" },
   { cifra: "100 %", texto: "poder de la amistad" },
 ];
@@ -67,7 +68,7 @@ export default function Portada() {
           >
             Entrenamientos que no deberían funcionar,
             pero funcionan. Porque esto es anime
-            y aquí la física es opcional.
+            (o un videojuego) y aquí la física es opcional.
           </p>
 
           {/* Botones de acción */}
