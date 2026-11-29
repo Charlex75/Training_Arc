@@ -14,9 +14,7 @@ export default function Portada() {
       aria-labelledby="titulo-portada"
       className="
         scroll-mt-20
-        bg-azul-100
         py-seccion
-        dark:bg-papel-oscuro
       "
     >
       <Contenedor

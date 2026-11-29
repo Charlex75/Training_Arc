@@ -84,6 +84,16 @@ export const ENTRENAMIENTOS = [
     tipo: "running-gag",
     dificultad: 5,
   },
+  {
+    id: "dedos-cronos",
+    nombre: "Apertura de dedos titánicos",
+    descripcion:
+      "Un titán te aprieta en su puño. Ábrele los dedos a pura fuerza de voluntad y bíceps.",
+    personaje: "Kratos",
+    serie: "God of War III",
+    tipo: "canon",
+    dificultad: 5,
+  },
 ];
 
 // Texto visible de cada tipo
