@@ -9,6 +9,19 @@
       content="Arco de Entrenamiento: el gimnasio de los entrenamientos más absurdos del anime."
     />
     <title>Arco de Entrenamiento</title>
+    <script>
+      // Aplica el tema guardado ANTES de pintar, para evitar un parpadeo claro
+      // al cargar en modo oscuro. Después, el hook useTema se encarga en React.
+      try {
+        const guardado = localStorage.getItem("tema");
+        const prefiereOscuro = matchMedia("(prefers-color-scheme: dark)").matches;
+        if (guardado === "oscuro" || (!guardado && prefiereOscuro)) {
+          document.documentElement.classList.add("dark");
+        }
+      } catch {
+        // Sin localStorage se usa el tema claro
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>

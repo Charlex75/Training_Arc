@@ -10,6 +10,10 @@ npm install
 npm run dev
 ```
 
+## Créditos
+
+- Fuentes **Hoshiko Satsuki** y **Neuropol**, descargadas de [dafont.com](https://www.dafont.com) con licencia de uso libre.
+
 ## Uso de IA
 
 _Pendiente._
