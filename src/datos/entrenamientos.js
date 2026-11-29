@@ -1,104 +1,111 @@
-// ⚠️ LISTA PROVISIONAL para poder maquetar la ruleta.
-// Sustitúyela por tu lista definitiva manteniendo los mismos campos:
-//   id          texto único, sin espacios (se usa como key)
+// Entrenamientos de la ruleta.
+//   id          texto único, sin espacios ni tildes (se usa como key)
 //   nombre      nombre del entrenamiento
+//   categoria   grupo muscular o disciplina (sale como etiqueta)
 //   descripcion una o dos frases
-//   personaje   quién lo hace (puede ser "" si es un tropo general)
+//   entrenador  quién lo imparte
+//   rol         (opcional) "Entrenadora" si hace falta; por defecto "Entrenador"
 //   serie       anime o videojuego de origen
-//   tipo        "canon" | "running-gag" | "tropo"
-//   dificultad  número del 1 al 5
-//   imagen      (opcional) ruta importada de la imagen y su texto alternativo en "alt"
-//
-// Funciona con cualquier cantidad, pero entre 8 y 10 es lo que mejor queda en la ruleta.
 
-export const ENTRENAMIENTOS = [
+const LISTA = [
   {
     id: "larvitar",
     nombre: "Sentadillas con Larvitar",
-    descripcion: "72 kg de Pokémon roca en brazos, con los brazos estirados y sonriendo.",
-    personaje: "Ash Ketchum",
+    categoria: "Fuerza",
+    descripcion:
+      "Trabaja el tren inferior con 72 kg de Pokémon. No incluye Poké Ball para facilitar el transporte.",
+    entrenador: "Ash Ketchum",
     serie: "Pokémon",
-    tipo: "running-gag",
-    dificultad: 4,
+  },
+  {
+    id: "kratos",
+    nombre: "Aperturas titánicas",
+    categoria: "Pecho y hombros",
+    descripcion:
+      "Separa los dedos de un titán que intenta aplastarte. La resistencia aumenta según su nivel de cabreo.",
+    entrenador: "Kratos",
+    serie: "God of War III",
   },
   {
     id: "mantis",
-    nombre: "Shadowboxing contra una mantis",
-    descripcion: "Tu rival mide lo mismo que tú, tiene guadañas y solo existe en tu cabeza.",
-    personaje: "Baki Hanma",
-    serie: "Baki",
-    tipo: "canon",
-    dificultad: 5,
-  },
-  {
-    id: "columna-aceite",
-    nombre: "Escalada en columna untada de aceite",
-    descripcion: "Sin cuerdas, sin agarre y con la única ayuda de saber respirar bien.",
-    personaje: "Joseph Joestar",
-    serie: "JoJo's Bizarre Adventure",
-    tipo: "canon",
-    dificultad: 5,
-  },
-  {
-    id: "tostada",
-    nombre: "Sprint con tostada en la boca",
-    descripcion: "Llegas tarde a clase. Corre, no sueltes la tostada y prepárate para chocar con alguien.",
-    personaje: "",
-    serie: "Anime escolar",
-    tipo: "tropo",
-    dificultad: 2,
-  },
-  {
-    id: "impactrueno",
-    nombre: "Resistencia eléctrica",
-    descripcion: "Un impactrueno al día, el pelo de punta durante tres segundos y como nuevo.",
-    personaje: "Ash Ketchum",
-    serie: "Pokémon",
-    tipo: "running-gag",
-    dificultad: 3,
-  },
-  {
-    id: "pesas-tobillos",
-    nombre: "Pesas de tobillo con cráter",
-    descripcion: "Llévalas siempre. Al soltarlas, el suelo tiene que hundirse.",
-    personaje: "Rock Lee",
-    serie: "Naruto",
-    tipo: "canon",
-    dificultad: 4,
-  },
-  {
-    id: "pose-jojo",
-    nombre: "Estiramientos en pose JoJo",
-    descripcion: "Aguanta 60 segundos en una postura que la anatomía humana no contempla.",
-    personaje: "",
-    serie: "JoJo's Bizarre Adventure",
-    tipo: "tropo",
-    dificultad: 3,
-  },
-  {
-    id: "zoro",
-    nombre: "Orientación avanzada",
-    descripcion: "Objetivo: llegar al gimnasio. Tienes tres espadas y ningún sentido de la orientación.",
-    personaje: "Roronoa Zoro",
-    serie: "One Piece",
-    tipo: "running-gag",
-    dificultad: 5,
-  },
-  {
-    id: "dedos-cronos",
-    nombre: "Apertura de dedos titánicos",
+    nombre: "Shadowboxing entomológico",
+    categoria: "Combate",
     descripcion:
-      "Un titán te aprieta en su puño. Ábrele los dedos a pura fuerza de voluntad y bíceps.",
-    personaje: "Kratos",
-    serie: "God of War III",
-    tipo: "canon",
-    dificultad: 5,
+      "Enfréntate a una mantis religiosa imaginaria de 100 kg. Las lesiones también deberían ser imaginarias.",
+    entrenador: "Baki Hanma",
+    serie: "Baki",
+  },
+  {
+    id: "helicoptero",
+    nombre: "Jalón de helicóptero",
+    categoria: "Espalda",
+    descripcion: "Sustituimos la máquina de poleas por un helicóptero en pleno despegue.",
+    entrenador: "Biscuit Oliva",
+    serie: "Baki",
+  },
+  {
+    id: "garp",
+    nombre: "Boxeo naval",
+    categoria: "Combate",
+    descripcion:
+      "Golpea el casco de un buque de guerra hasta abollar el acero. Prohibido utilizar haki.",
+    entrenador: "Monkey D. Garp",
+    serie: "One Piece",
+  },
+  {
+    id: "roca",
+    nombre: "Boxeo geológico",
+    categoria: "Fuerza",
+    descripcion:
+      "Desplaza rocas volcánicas mediante puñetazos. Los sacos convencionales son para principiantes.",
+    entrenador: "Chris Redfield",
+    serie: "Resident Evil 5",
+  },
+  {
+    id: "raiden",
+    nombre: "Judo antitanques",
+    categoria: "Fuerza explosiva",
+    descripcion: "Aprende a proyectar armamento militar bípedo de varias toneladas.",
+    entrenador: "Raiden",
+    serie: "Metal Gear Rising: Revengeance",
+  },
+  {
+    id: "sabin",
+    nombre: "Suplex ferroviario",
+    categoria: "Lucha libre",
+    descripcion:
+      "Perfecciona tu técnica de proyección utilizando locomotoras. También aceptamos trenes fantasma.",
+    entrenador: "Sabin",
+    serie: "Final Fantasy VI",
+  },
+  {
+    id: "pilar",
+    nombre: "Escalada lubricada",
+    categoria: "Escalada",
+    descripcion:
+      "Escala un pilar de 24 metros completamente cubierto de aceite. Magnesio no permitido.",
+    entrenador: "Lisa Lisa",
+    rol: "Entrenadora",
+    serie: "JoJo's Bizarre Adventure",
+  },
+  {
+    id: "pickle",
+    nombre: "Grappling jurásico",
+    categoria: "Combate",
+    descripcion:
+      "Lucha cuerpo a cuerpo contra dinosaurios. Tu compañero de entrenamiento también puede ser tu desayuno.",
+    entrenador: "Pickle",
+    serie: "Baki",
+  },
+  {
+    id: "tortuga",
+    nombre: "Lanzamiento olímpico de tortuga",
+    categoria: "Fuerza rotacional",
+    descripcion: "Agarra una tortuga gigante por la cola, gira y lánzala lo más lejos posible.",
+    entrenador: "Mario",
+    serie: "Super Mario 64",
   },
 ];
 
-// Texto visible de cada tipo
-export const TIPOS = {
-  canon: "Canon",
-  "running-gag": "Running gag",
-  tropo: "Tropo",
-};
+// "Entrenador" por defecto si la entrada no indica otro rol
+export const ENTRENAMIENTOS = LISTA.map((e) => ({ ...e, rol: e.rol ?? "Entrenador" }));
